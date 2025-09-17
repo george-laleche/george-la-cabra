@@ -1,0 +1,194 @@
+/* Fondo cálido difuminado */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #ff9a8b, #ff6a88, #ff99ac);
+  background-size: 400% 400%;
+  animation: gradientBG 10s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  color: #333;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Caja principal */
+.login-container {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  width: 380px;
+  text-align: center;
+  z-index: 2;
+  position: relative;
+}
+
+h1 {
+  margin-bottom: 1.5rem;
+  color: #ff6a88;
+}
+
+/* Mensajes */
+#messageBox {
+  margin-bottom: 1rem;
+  padding: 0.8rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+#messageBox.success {
+  background: #c8e6c9;
+  color: #2e7d32;
+}
+
+#messageBox.error {
+  background: #ffcdd2;
+  color: #b71c1c;
+}
+
+.hidden { display: none; }
+
+/* Inputs centrados */
+.input-group {
+  display: flex;
+  justify-content: center;
+  margin: 0.5rem 0;
+}
+
+.input-group input {
+  width: 90%;
+  padding: 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.3s;
+}
+
+.input-group input:focus {
+  border: 1px solid #ff6a88;
+}
+
+/* Botón principal */
+form button,
+#registerBtn,
+.users-btn {
+  width: 100%;
+  padding: 0.8rem;
+  margin-top: 1rem;
+  background: #ff6a88;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+form button:hover,
+#registerBtn:hover,
+.users-btn:hover {
+  background: #e05571;
+}
+
+/* Opciones tipo enlace */
+.options {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.options a {
+  color: #d81b60;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.options a:hover {
+  text-decoration: underline;
+}
+
+/* Formulario de registro */
+#registerForm {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: #fce4ec;
+  border-radius: 12px;
+  display: none;
+}
+
+/* Lista de usuarios */
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+}
+
+ul li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffe5ec;
+  padding: 0.7rem;
+  margin: 0.3rem 0;
+  border-radius: 8px;
+}
+
+.delete-btn {
+  background: #d81b60;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.delete-btn:hover {
+  background: #ad1457;
+}
+
+/* Cuadros decorativos */
+.squares {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.squares span {
+  position: absolute;
+  display: block;
+  width: 25px;
+  height: 25px;
+  background: rgba(255,255,255,0.2);
+  animation: floatSquares 10s linear infinite;
+  bottom: -150px;
+  border-radius: 6px;
+}
+
+.squares span:nth-child(1) { left: 25%; animation-delay: 0s; }
+.squares span:nth-child(2) { left: 50%; animation-delay: 2s; }
+.squares span:nth-child(3) { left: 75%; animation-delay: 4s; }
+.squares span:nth-child(4) { left: 90%; animation-delay: 6s; }
+.squares span:nth-child(5) { left: 10%; animation-delay: 8s; }
+
+@keyframes floatSquares {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-800px) rotate(720deg); opacity: 0; }
+}

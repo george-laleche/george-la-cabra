@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Cuadros decorativos -->
+  <div class="squares">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="login-container">
+    <h1>Iniciar Sesión</h1>
+
+    <!-- Mensajes dinámicos -->
+    <div id="messageBox" class="hidden"></div>
+
+    <!-- Formulario login -->
+    <form id="loginForm">
+      <div class="input-group">
+        <input type="text" id="loginUser" placeholder="Usuario" required>
+      </div>
+      <div class="input-group">
+        <input type="password" id="loginPass" placeholder="Contraseña" required>
+      </div>
+      <button type="submit">Entrar</button>
+    </form>
+
+    <div class="options">
+      <a href="#" id="createAccount">¿No tienes cuenta? Crear una</a>
+      <a href="#" id="forgotPass">¿Olvidaste tu contraseña?</a>
+    </div>
+
+    <!-- Formulario de registro -->
+    <div id="registerForm" class="hidden">
+      <h2>Crear Cuenta</h2>
+      <div class="input-group">
+        <input type="text" id="newUser" placeholder="Nuevo usuario" required>
+      </div>
+      <div class="input-group">
+        <input type="password" id="newPass" placeholder="Nueva contraseña" required>
+      </div>
+      <button type="button" id="registerBtn">Registrar</button>
+    </div>
+
+    <!-- Botón para mostrar usuarios -->
+    <button type="button" id="toggleUsers" class="users-btn">Ver usuarios guardados</button>
+    <ul id="userList" class="hidden"></ul>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById("loginForm");
+    const userList = document.getElementById("userList");
+    const registerForm = document.getElementById("registerForm");
+    const createAccountLink = document.getElementById("createAccount");
+    const forgotPassLink = document.getElementById("forgotPass");
+    const toggleUsersBtn = document.getElementById("toggleUsers");
+    const registerBtn = document.getElementById("registerBtn");
+    const messageBox = document.getElementById("messageBox");
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    renderUsers();
+
+    // Mostrar mensajes dentro de la caja
+    function showMessage(text, type = "success") {
+      messageBox.textContent = text;
+      messageBox.className = type;
+      setTimeout(() => {
+        messageBox.className = "hidden";
+      }, 3000);
+    }
+
+    // 🔹 Iniciar sesión
+    loginForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const username = document.getElementById("loginUser").value.trim();
+      const password = document.getElementById("loginPass").value.trim();
+
+      const userFound = users.find(u => u.username === username && u.password === password);
+
+      if (userFound) {
+        showMessage(`✅ Bienvenido, ${username}`, "success");
+      } else {
+        showMessage("❌ Usuario o contraseña incorrectos", "error");
+      }
+
+      loginForm.reset();
+    });
+
+    // 🔹 Mostrar formulario de registro
+    createAccountLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      registerForm.classList.toggle("hidden");
+    });
+
+    // 🔹 Registrar nuevo usuario 
+    registerBtn.addEventListener("click", (e) => {
+      e.preventDefault(); // asegura que no intente recargar nada
+      const newUser = document.getElementById("newUser").value.trim();
+      const newPass = document.getElementById("newPass").value.trim();
+      
+
+      if (!newUser || !newPass) {
+        showMessage("⚠ Debes completar todos los campos", "error");
+        return;
+      }
+
+      if (users.find(u => u.username === newUser)) {
+        showMessage("⚠ Ese usuario ya existe", "error");
+        return;
+      }
+
+      users.push({ username: newUser, password: newPass });
+      localStorage.setItem("users", JSON.stringify(users));
+      renderUsers();
+
+      showMessage("✅ Cuenta creada con éxito, ahora puedes iniciar sesión", "success");
+      registerForm.classList.add("hidden");
+      document.getElementById("newUser").value = "";
+      document.getElementById("newPass").value = "";
+    });
+
+    // 🔹 Recuperar contraseña
+    forgotPassLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      const username = prompt("👉 Ingresa tu usuario:");
+      const userFound = users.find(u => u.username === username);
+
+      if (userFound) {
+        showMessage(`🔑 Tu contraseña es: ${userFound.password}`, "success");
+      } else {
+        showMessage("⚠ Usuario no encontrado", "error");
+      }
+    });
+
+    // 🔹 Mostrar/ocultar lista de usuarios
+    toggleUsersBtn.addEventListener("click", () => {
+      userList.classList.toggle("hidden");
+      toggleUsersBtn.textContent = userList.classList.contains("hidden") 
+        ? "Ver usuarios guardados" 
+        : "Ocultar usuarios guardados";
+    });
+
+    // 🔹 Renderizar usuarios
+    function renderUsers() {
+      userList.innerHTML = "";
+      users.forEach((user, index) => {
+        const li = document.createElement("li");
+        li.textContent = `${user.username}`;
+        
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Eliminar";
+        deleteBtn.classList.add("delete-btn");
+        deleteBtn.onclick = () => {
+          users.splice(index, 1);
+          localStorage.setItem("users", JSON.stringify(users));
+          renderUsers();
+          showMessage("🗑 Usuario eliminado", "error");
+        };
+
+        li.appendChild(deleteBtn);
+        userList.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>
